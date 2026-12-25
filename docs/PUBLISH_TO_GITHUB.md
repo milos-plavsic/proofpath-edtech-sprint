@@ -1,24 +1,22 @@
-# Repository publishing and contribution workflow
+# Publishing and verification workflow
 
-The public GitHub repository has been created at:
+The public repository is https://github.com/milos-plavsic/proofpath-edtech-sprint.
 
-- https://github.com/milos-plavsic/proofpath-edtech-sprint
+The implementation is developed and verified on a feature branch before it is promoted to main. This keeps the initial strategy baseline intact until the exact implementation commit has passed hosted CI.
 
-The initial strategy/research pack is being published to the `main` branch. The local package remains available as `proofpath-edtech-sprint.zip`.
+## Release sequence
 
-## Repository conventions
+1. Publish source, tests, dependency manifests, Dockerfile, smoke scripts and documentation to the feature branch.
+2. Verify the live Git tree contains every expected source path.
+3. Confirm the branch head commit SHA.
+4. Inspect the GitHub Actions workflow run for that exact SHA.
+5. Require all automated tests, Docker build, container health and Playwright Chromium browser steps to pass.
+6. Correct any failure and repeat the exact-head verification.
+7. Fast-forward main only to the successfully verified commit.
+8. Re-run CI on main and record the final main SHA and workflow URL in docs/VERIFICATION.md.
 
-- Keep this repository focused on the ProofPath product and the Agora EdTech Sprint submission.
-- Preserve upstream repositories as separate projects; integrate components through documented dependencies or reviewed copies, not indiscriminate code duplication.
-- Before copying or modifying third-party or existing project code, record its source, licence, attribution obligations, compatibility, and any local modifications.
-- Keep synthetic demo learner data clearly labelled. Never commit real student records, credentials, API keys, or private operational data.
-- Separate confirmed hackathon facts from assumptions and recommendations. Update `docs/HACKATHON_RULES.md`, `docs/OPEN_QUESTIONS.md`, and `research/SOURCES.md` when organisers provide clarification.
-- Record meaningful architectural and scope changes in `docs/DECISIONS.md`.
+An in-progress/queued run is not a pass. Do not claim Docker or browser success based only on the existence of the workflow file.
 
-## First implementation milestone
+## Source reuse
 
-Implement the smallest vertical slice that proves the product thesis: diagnostic assessment → concept/prerequisite gap explanation → learning path → grounded tutor → follow-up assessment → teacher evidence view.
-
-## Local development
-
-Clone the repository and use the setup instructions added alongside the first application implementation. This research-only baseline intentionally does not prescribe an application command before the framework and project structure are committed.
+Original repositories remain separate. Before copying any existing code, verify exact source commit, copyright, licence, upstream provenance and dependency compatibility. Track copied/modified files and notices. New hackathon-specific work should be clearly distinguishable from pre-existing foundations.

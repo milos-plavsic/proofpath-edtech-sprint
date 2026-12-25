@@ -1,0 +1,91 @@
+name: ProofPath CI
+
+on:
+  push:
+    branches: [main, "mvp/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: proofpath-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-docker-browser:
+    name: Tests, Docker and real Chromium journey
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+            requirements-browser.txt
+
+      - name: Install application, test and browser dependencies
+        run: python -m pip install -r requirements-browser.txt
+
+      - name: Install real Chromium and browser OS dependencies
+        run: python -m playwright install --with-deps chromium
+
+      - name: Run complete automated test suite
+        run: python -m pytest -q --cov=app --cov-report=term-missing
+
+      - name: Run in-process, live HTTP and static checks
+        run: |
+          python scripts/smoke_test.py
+          python scripts/live_smoke_test.py
+          node --check app/static/app.js
+          python -m compileall -q app data tests scripts
+
+      - name: Build Docker image
+        run: docker build --pull --tag proofpath:ci .
+
+      - name: Start Docker container
+        run: |
+          docker run --detach --name proofpath-ci             --publish 127.0.0.1:8000:8000             --env PROOFPATH_DB_PATH=/app/data/proofpath.sqlite3             proofpath:ci
+
+      - name: Wait for container health
+        shell: bash
+        run: |
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:8000/api/health >/tmp/proofpath-health.json; then
+              cat /tmp/proofpath-health.json
+              exit 0
+            fi
+            sleep 1
+          done
+          docker logs proofpath-ci
+          exit 1
+
+      - name: Run full browser workflow in Playwright Chromium against Docker
+        env:
+          PROOFPATH_BROWSER_SCREENSHOT: /tmp/proofpath-browser-failure.png
+        run: python scripts/browser_smoke_test.py --base-url http://127.0.0.1:8000
+
+      - name: Capture Docker logs on failure
+        if: failure()
+        run: docker logs proofpath-ci || true
+
+      - name: Upload browser failure screenshot
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: proofpath-browser-failure
+          path: /tmp/proofpath-browser-failure.png
+          if-no-files-found: ignore
+
+      - name: Stop Docker container
+        if: always()
+        run: docker rm --force proofpath-ci || true

@@ -1,71 +1,59 @@
 # ProofPath — Evidence-backed adaptive learning
 
-> **Working title for the Agora EdTech Sprint (HCM).** An AI-native learning platform that diagnoses prerequisite gaps, builds personalised learning pathways, and tracks demonstrated concept mastery with reviewable evidence.
+**ProofPath** is an offline-first adaptive-learning prototype for the [Agora EdTech Sprint (HCM)](https://agora-edtech-sprint-hcm.devpost.com/). It connects diagnostic assessment to an explainable prerequisite graph, personalised learning sequence, source-grounded tutoring and teacher review.
 
-**Status:** strategy/research package; implementation has not started in this repository.  
-**Hackathon:** [Agora EdTech Sprint (HCM)](https://agora-edtech-sprint-hcm.devpost.com/) · [Official rules](https://agora-edtech-sprint-hcm.devpost.com/rules)  
-**Repository:** [milos-plavsic/proofpath-edtech-sprint](https://github.com/milos-plavsic/proofpath-edtech-sprint)  
-**Research snapshot:** 25 December 2026 (official Devpost data retrieved 25 December 2026).
+**Status:** Functional hackathon MVP. The source, tests and hosted Docker/browser verification workflow are published on this branch. Docker and real-browser results remain pending until GitHub Actions completes successfully for the exact commit.  
+**Deadline:** 28 December 2026, 23:00 Serbia time (CET). Re-check the [official rules](https://agora-edtech-sprint-hcm.devpost.com/rules).
 
-## The product thesis
+## Product journey
 
-Most AI tutors optimise for producing a plausible explanation. ProofPath is designed around a different outcome: **help a learner progress through prerequisite concepts, and show what evidence supports that progress.**
+diagnostic → concept evidence → prerequisite-gap explanation → learning path → grounded tutor → follow-up assessment → teacher review
 
-For a focused MVP, ProofPath will cover a single secondary-school mathematics journey:
+The curriculum is deliberately narrow: Algebraic expressions → Linear equations → Functions → Quadratic functions.
 
-`Algebra → Functions → Quadratic functions`
+## Local development
 
-A learner completes a short diagnostic assessment; the system maps incorrect or uncertain responses to concepts and prerequisites; it proposes a learning path; a grounded tutor provides explanations and practice; a follow-up assessment records new evidence; and a teacher view summarises progress and suggested interventions.
+    python -m venv .venv
+    python -m pip install -r requirements-browser.txt
+    python -m pytest -q
+    python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 
-## Why this project is credible
+Open http://127.0.0.1:8000. API documentation is at http://127.0.0.1:8000/docs.
 
-The project strategy is based on a synthesis of the creator's public GitHub portfolio and education-sector experience. The most relevant foundations are:
+Run in-process and live HTTP checks with:
 
-- [knowledge-graph-tutor](https://github.com/milos-plavsic/knowledge-graph-tutor) — prerequisite graph reasoning, stepwise explanations and adaptive hints.
-- [personalized-learning-path-agent](https://github.com/milos-plavsic/personalized-learning-path-agent) — goal-based skill profiles, gap analysis and adaptive roadmaps.
-- [eii-open-learning-observatory](https://github.com/milos-plavsic/eii-open-learning-observatory) — curriculum quality evidence, provenance and human-reviewed semantic evaluation.
-- [agentic-sota-examples](https://github.com/milos-plavsic/agentic-sota-examples) — reusable agent orchestration, evaluation, human review and cost-quality routing patterns.
-- [ai-basics-glassbox](https://github.com/milos-plavsic/ai-basics-glassbox) — transparent retrieval and abstention teaching patterns.
+    python scripts/smoke_test.py
+    python scripts/live_smoke_test.py
 
-See [Portfolio and reuse map](docs/PORTFOLIO_REUSE_MAP.md). No code has been copied into this repository yet. Reuse decisions must follow an explicit source, licence, ownership and compatibility review.
+For a real browser, install Playwright Chromium and run:
 
-## Initial MVP
+    python -m playwright install chromium
+    python scripts/browser_smoke_test.py --base-url http://127.0.0.1:8000
 
-1. Student onboarding for one mathematics unit.
-2. Diagnostic quiz with every item mapped to one or more concepts.
-3. Prerequisite knowledge graph and an explainable gap report.
-4. Personalised sequence of learning activities.
-5. Curriculum-grounded tutor with citations to approved lesson material.
-6. Follow-up quiz and a transparent mastery-evidence update.
-7. Teacher dashboard with progress, remaining gaps and intervention suggestions.
+For Docker:
 
-The live demo should use synthetic learner profiles and clearly labelled sample curriculum material. It must not imply that synthetic results prove real-world learning gains.
+    docker build --pull -t proofpath:local .
+    docker run --rm -p 8000:8000 -e PROOFPATH_DB_PATH=/app/data/proofpath.sqlite3 proofpath:local
 
-## Documentation map
+## Architecture
 
-| Document | Purpose |
-|---|---|
-| [Hackathon rules and facts](docs/HACKATHON_RULES.md) | Official eligibility, deadlines, prizes, requirements and discrepancies |
-| [Product strategy](docs/PRODUCT_STRATEGY.md) | Problem, users, value proposition and differentiation |
-| [MVP scope and acceptance criteria](docs/MVP_SCOPE.md) | Buildable scope, demo journey and completion conditions |
-| [Technical architecture](docs/ARCHITECTURE.md) | Proposed components, data flow and trust boundaries |
-| [Portfolio reuse map](docs/PORTFOLIO_REUSE_MAP.md) | Relevant public repositories and reuse cautions |
-| [Business model](docs/BUSINESS_MODEL.md) | Customer, packaging, monetisation and validation hypotheses |
-| [Demo and pitch plan](docs/DEMO_AND_PITCH.md) | Three-minute demo narrative and pitch-deck outline |
-| [Execution plan](docs/EXECUTION_PLAN.md) | Deadline-driven build plan and checklist |
-| [Open questions and risks](docs/OPEN_QUESTIONS.md) | Organiser clarifications and unresolved assumptions |
-| [Decision log](docs/DECISIONS.md) | Initial architecture and product decisions |
-| [Research sources](research/SOURCES.md) | Source register and evidence boundaries |
+- **FastAPI** application and Pydantic request models.
+- **SQLite** for synthetic learners, immutable assessment submissions and teacher-review records.
+- **Deterministic knowledge graph engine** for prerequisite closure, evidence states and learning paths.
+- **Curriculum-grounded tutor** with strict source-ID validation, abstention and a deterministic no-key fallback.
+- **Vanilla HTML/CSS/JavaScript** frontend with a graph, student workspace and teacher view.
+- **Playwright Chromium + Docker** end-to-end verification in GitHub Actions.
 
-## Current status and important caveats
+## Verification
 
-- This repository currently contains planning and research documents only.
-- The official rules list five judging dimensions, but the structured Devpost judging endpoint returned only `Entertainment` on a 1–5 scale. Treat this as an unresolved configuration discrepancy, not as a confirmed replacement rubric.
-- The event metadata identifies Ho Chi Minh City and `online: false`; physical attendance and remote-participation rules need organiser confirmation.
-- The submission deadline is 28 December 2026 at 22:00 UTC, which is 23:00 in Serbia (CET).
-- The configured submission requirements say a demo video is required; a project description and source/repository link are required by the formal rules. The pitch deck is required in the formal rules even though it is not represented as a separate configured upload field.
-- No customer traction, validated learning improvements, production certification or formal competitor research is claimed.
+See [docs/VERIFICATION.md](docs/VERIFICATION.md), [docs/ACCEPTANCE_MATRIX.md](docs/ACCEPTANCE_MATRIX.md) and [docs/CI_VALIDATION.md](docs/CI_VALIDATION.md).
 
-## Next step
+## Evidence boundaries
 
-Resolve the questions in [Open questions and risks](docs/OPEN_QUESTIONS.md), then implement the thin end-to-end MVP before expanding scope.
+- Learner profiles and curriculum examples are synthetic/illustrative, not a certified national curriculum.
+- Mastery thresholds are transparent prototype heuristics, not validated psychometrics.
+- Tutor source membership does not prove that every generated sentence is entailed by a cited source.
+- Teacher review uses an unauthenticated demo actor. Production authentication, tenant isolation, retention and security controls are not implemented.
+- No educational efficacy, causal grade improvement, customer ROI or production school readiness is claimed.
+
+The competition research, business model, portfolio reuse analysis and pitch strategy remain in the other documentation files. The live Devpost website and organiser instructions prevail over this research snapshot.
