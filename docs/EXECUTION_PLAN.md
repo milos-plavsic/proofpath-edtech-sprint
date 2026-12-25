@@ -12,7 +12,7 @@
 
 ## Phase 1 — define the thin slice (25 December)
 
-- [ ] Create project repository and record a baseline commit.
+- [x] Create public project repository and publish the initial strategy/research baseline. Record the baseline commit SHA from GitHub.
 - [ ] Select one curriculum unit and define concept IDs.
 - [ ] Curate a small, appropriately licensed question/resource set.
 - [ ] Define assessment attempt and evidence-state data model.
