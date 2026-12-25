@@ -1,8 +1,20 @@
 {
   "project": "ProofPath",
   "repository": "milos-plavsic/proofpath-edtech-sprint",
-  "status": "implementation published on feature branch; hosted Docker and Chromium CI pending",
+  "status": "implementation published on main; hosted tests, Docker and Chromium CI passed",
   "snapshot_date": "2026-12-25",
+  "verified_main_commit": "027a04e43a8adc5b7b0fdda791984ed7bd6f2985",
+  "verification": {
+    "workflow": "ProofPath CI",
+    "run_id": 51810848939,
+    "run_url": "https://github.com/milos-plavsic/proofpath-edtech-sprint/actions/runs/51810848939",
+    "conclusion": "success",
+    "pytest_passed": 52,
+    "python_statement_coverage_percent": 93,
+    "docker_build": "passed",
+    "container_health": "passed",
+    "playwright_chromium_against_docker": "passed"
+  },
   "implementation": {
     "backend": "FastAPI",
     "persistence": "SQLite",
@@ -15,7 +27,7 @@
     "Synthetic learner data only",
     "Prototype mastery thresholds, not validated psychometrics",
     "No production authentication or multi-tenancy",
-    "No educational efficacy or ROI claims",
-    "Docker and browser verification must be taken from the exact-head GitHub Actions run"
+    "Tutor source membership does not prove semantic entailment",
+    "No educational efficacy or ROI claims"
   ]
 }
