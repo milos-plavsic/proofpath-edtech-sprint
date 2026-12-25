@@ -262,6 +262,108 @@ async function startAssessment(kind) {
   } catch (error) { showNotice(error.message, "error"); }
 }
 
+
+function setStoryStage(activeIndex, status, title, copy) {
+  document.querySelectorAll(".journey-step").forEach((step, index) => {
+    const complete = index < activeIndex || (status === "complete" && index <= activeIndex);
+    step.classList.toggle("active", index === activeIndex);
+    step.classList.toggle("done", complete);
+    step.querySelector(".journey-check").textContent = complete ? "✓" : index === activeIndex ? "●" : "○";
+  });
+  const state = $(".story-run-state");
+  state.classList.toggle("running", status === "running");
+  state.classList.toggle("complete", status === "complete");
+  $("#story-status").textContent = status === "complete" ? "Story complete · results are live" : status === "running" ? "Playing the synthetic journey…" : status;
+  $("#story-insight-title").textContent = title;
+  $("#story-insight-copy").textContent = copy;
+}
+
+async function submitScriptedAssessment(kind, answerMap) {
+  const assessment = await api(\`/api/learners/\${encodeURIComponent(learner.id)}/assessments\`, {
+    method: "POST", body: JSON.stringify({ kind }),
+  });
+  const answers = assessment.items.map((item) => {
+    if (!(item.id in answerMap)) throw new Error(\`The synthetic story is missing an answer for \${item.id}.\`);
+    return { question_id: item.id, answer: answerMap[item.id] };
+  });
+  return api(\`/api/assessments/\${encodeURIComponent(assessment.assessment_id)}/submit\`, {
+    method: "POST", body: JSON.stringify({ answers }),
+  });
+}
+
+async function runGuidedStory() {
+  const button = $("#run-story");
+  if (!button || button.disabled) return;
+  button.disabled = true;
+  const original = button.innerHTML;
+  button.innerHTML = "Playing story…";
+  try {
+    const reset = await api("/api/demo/reset", { method: "POST", body: "{}" });
+    learner = reset.learner;
+    activeAssessment = null;
+    $("#assessment-area").innerHTML = \`<div class="empty-state">The scripted story is running. Its responses are being submitted through the live API.</div>\`;
+    $("#assessment-result").innerHTML = "";
+    $("#tutor-response").innerHTML = "";
+    await loadDashboard();
+
+    setStoryStage(0, "running", "First, listen to what the answers reveal.", "Alex wants to understand quadratic functions. The baseline check samples two questions per concept and records every response as an observation.");
+    const diagnostic = await submitScriptedAssessment("diagnostic", {
+      "alg-expr-01": "3x-4",
+      "alg-expr-02": "2a + 3",
+      "linear-eq-01": "3",
+      "linear-eq-02": "3",
+      "functions-01": "7",
+      "functions-02": "5",
+      "quadratic-01": "(x + 1)(x + 6)",
+      "quadratic-02": "1 and 6",
+    });
+    await loadDashboard();
+    setStoryStage(1, "running", "The gap is upstream, not just at the target.", \`Baseline check: \${diagnostic.correct}/\${diagnostic.total} correct. Function evaluation is a relative strength; the submitted answers flag algebraic expressions, linear equations and quadratics for support.\`);
+
+    const tutor = await api("/api/tutor/answer", {
+      method: "POST",
+      body: JSON.stringify({
+        learner_id: learner.id,
+        concept_id: "algebraic-expressions",
+        question: "Why can't I combine 3x and 4?",
+        mode: "hint",
+      }),
+    });
+    renderTutorResult(tutor);
+    await api(\`/api/learners/\${encodeURIComponent(learner.id)}/path/review\`, {
+      method: "POST", body: JSON.stringify({ decision: "accept", note: "Accepted the prerequisite-ordered route in the synthetic guided scenario." }),
+    });
+    await loadDashboard();
+    setStoryStage(2, "running", "A tutor reviews the route; the learner gets a source-backed hint.", "The suggested sequence follows the prerequisite graph. The tutor cites approved algebra material; an educator accepts the proposed path rather than delegating that decision to the model.");
+
+    const followup = await submitScriptedAssessment("follow_up", {
+      "alg-expr-03": "7y+1",
+      "alg-expr-04": "3x + 6",
+      "linear-eq-03": "3",
+      "linear-eq-04": "4",
+      "functions-03": "8",
+      "functions-04": "7",
+      "quadratic-03": "x^2+5x+4",
+      "quadratic-04": "1 and 3",
+    });
+    const finalDashboard = await loadDashboard();
+    const stateByConcept = Object.fromEntries(finalDashboard.concept_evidence.map((item) => [item.concept_id, item.status]));
+    const demonstrated = finalDashboard.metrics.demonstrated_concepts;
+    const overall = finalDashboard.metrics.overall_accuracy === null ? "—" : \`\${Math.round(finalDashboard.metrics.overall_accuracy * 100)}%\`;
+    setStoryStage(3, "complete", "A new check updates the evidence — not a promise of lasting mastery.", \`The scripted follow-up records \${followup.correct}/\${followup.total} correct. Across both sessions, \${finalDashboard.metrics.observations} answers are stored, overall observed accuracy is \${overall}, and \${demonstrated}/4 concepts meet the prototype demonstration rule. Current states: algebra \${stateByConcept["algebraic-expressions"]?.toLowerCase().replaceAll("_", " ")}, equations \${stateByConcept["linear-equations"]?.toLowerCase().replaceAll("_", " ")}, functions \${stateByConcept.functions?.toLowerCase().replaceAll("_", " ")}, quadratics \${stateByConcept["quadratic-functions"]?.toLowerCase().replaceAll("_", " ")}.\`);
+    $("#assessment-area").innerHTML = \`<div class="story-result"><strong>Alex's synthetic journey is complete.</strong><p>Baseline: \${diagnostic.correct}/\${diagnostic.total} correct · Follow-up: \${followup.correct}/\${followup.total} correct · Total observations: \${finalDashboard.metrics.observations}.</p><p>These are scripted responses for a product demonstration, not evidence of real learning gain or educational efficacy.</p></div>\`;
+    $("#assessment-result").innerHTML = "<strong>Evidence refreshed through the live API.</strong><br>Use the concept map, reviewed path, tutor source and history below to inspect the full journey.";
+    showNotice("Synthetic journey complete. The dashboard reflects real API records for the scripted scenario.");
+    $("#story-console").scrollIntoView({behavior:"smooth",block:"start"});
+  } catch (error) {
+    setStoryStage(0, "Ready to retry", "The guided story could not finish.", error.message);
+    showNotice(\`Guided story failed: \${error.message}\`, "error");
+  } finally {
+    button.disabled = false;
+    button.innerHTML = original;
+  }
+}
+
 async function askTutor(event) {
   event.preventDefault();
   const button = event.currentTarget.querySelector("button[type=submit]");
@@ -335,6 +437,7 @@ async function initialise() {
     $("#start-diagnostic").addEventListener("click", () => startAssessment("diagnostic"));
     $("#start-followup").addEventListener("click", () => startAssessment("follow_up"));
     $("#reset-demo").addEventListener("click", resetDemo);
+    $("#run-story").addEventListener("click", runGuidedStory);
     $("#tutor-form").addEventListener("submit", askTutor);
   } catch (error) {
     showNotice(`Application could not initialise: ${error.message}. Check that the API server is running.`, "error");

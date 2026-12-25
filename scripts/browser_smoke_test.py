@@ -55,7 +55,8 @@ def answer_assessment(page, choose_wrong=False):
 
 def run_journey(base_url):
     errors, page_errors, failed_responses = [], [], []
-    screenshot = os.getenv("PROOFPATH_BROWSER_SCREENSHOT", "/tmp/proofpath-browser-failure.png")
+    screenshot = os.getenv("PROOFPATH_BROWSER_SCREENSHOT", "/tmp/proofpath-guided-journey.png")
+    failure_screenshot = os.getenv("PROOFPATH_BROWSER_FAILURE_SCREENSHOT", "/tmp/proofpath-browser-failure.png")
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True, args=["--no-sandbox"])
         context = browser.new_context(viewport={"width": 1440, "height": 1100})
@@ -68,55 +69,63 @@ def run_journey(base_url):
         try:
             page.goto(base_url, wait_until="networkidle", timeout=20000)
             assert "ProofPath" in page.title()
-            page.locator("#learner-name").wait_for(state="visible")
             assert "Alex" in page.locator("#learner-name").inner_text()
-            page.locator("#graph svg").wait_for(state="visible")
             assert page.locator("#graph .graph-node-group").count() == 4
+            assert "Fictional learner" in page.locator(".hero-note").inner_text()
+            page.locator("#run-story").click()
+            page.wait_for_function(
+                "() => document.querySelector('#story-status')?.textContent.includes('Story complete')",
+                timeout=30000,
+            )
 
-            page.locator("#start-diagnostic").click()
-            answer_assessment(page, choose_wrong=True)
-            assert page.locator("#metric-sessions").inner_text().strip() == "1"
-            assert page.locator("#gap-list .gap-item").count() == 4
-            assert page.locator("#learning-path .path-card").count() == 4
-
-            page.locator("#path-accept").click()
-            page.locator("#learning-path .review-state b").filter(has_text="ACCEPTED").wait_for(timeout=10000)
-
-            page.locator("#tutor-question").fill("How do I combine like terms in algebraic expressions?")
-            page.locator('#tutor-form button[type="submit"]').click()
-            page.locator("#tutor-response .source-card").first.wait_for(timeout=10000)
-            assert page.locator("#tutor-response .source-card").count() >= 1
-
-            page.locator("#start-followup").click()
-            answer_assessment(page, choose_wrong=False)
             assert page.locator("#metric-sessions").inner_text().strip() == "2"
-            if page.locator("#interventions .intervention-accept").count():
-                page.locator("#interventions .intervention-accept").first.click()
-                page.locator("#interventions .review-label").first.wait_for(timeout=10000)
+            assert page.locator("#metric-observations").inner_text().strip() == "16"
+            assert page.locator("#metric-accuracy").inner_text().strip() == "63%"
+            assert page.locator("#metric-demonstrated").inner_text().strip() == "1/4"
+            assert page.locator("#tutor-response .source-card").count() >= 1
+            assert page.locator("#learning-path .review-state b").filter(has_text="ACCEPTED").count() == 1
+            assert page.locator("#history tbody tr").count() == 2
+            assert page.locator(".journey-step.done").count() == 4
+            assert "not evidence of real learning gain" in page.locator("#assessment-area .story-result").inner_text().lower()
+            assert page_errors == [], page_errors
+            assert errors == [], errors
+            assert failed_responses == [], failed_responses
 
-            page.locator("#reset-demo").click()
-            page.get_by_text("Synthetic demo learner reset", exact=False).wait_for(timeout=10000)
-            assert page.locator("#metric-sessions").inner_text().strip() == "0"
-
-            assert not page_errors, page_errors
-            assert not failed_responses, failed_responses
-            return {
+            page.screenshot(path=screenshot, full_page=True)
+            result = {
                 "browser": "Playwright Chromium",
-                "curriculum_nodes": 4,
-                "diagnostic_sessions": 1,
-                "follow_up_sessions": 2,
-                "tutor_sources": page.locator("#tutor-response .source-card").count(),
+                "guided_story": "PASS",
+                "baseline": "2/8",
+                "follow_up": "8/8",
+                "observations": 16,
+                "observed_accuracy": "63%",
+                "prototype_demonstrated": "1/4",
+                "educator_path_review": "ACCEPTED",
+                "curriculum_sources": page.locator("#tutor-response .source-card").count(),
+                "history_rows": page.locator("#history tbody tr").count(),
+                "completed_story_steps": page.locator(".journey-step.done").count(),
+                "success_screenshot": screenshot,
                 "console_errors": errors,
                 "page_errors": page_errors,
                 "failed_http_responses": failed_responses,
                 "result": "PASS",
             }
+
+            page.locator("#reset-demo").click()
+            page.wait_for_function("document.querySelector('#metric-sessions')?.textContent.trim() === '0'")
+            assert page.locator("#metric-observations").inner_text().strip() == "0"
+            assert page_errors == [], page_errors
+            assert errors == [], errors
+            assert failed_responses == [], failed_responses
+            result["scoped_reset"] = "PASS"
+            return result
         except Exception:
-            page.screenshot(path=screenshot, full_page=True)
+            page.screenshot(path=failure_screenshot, full_page=True)
             raise
         finally:
             context.close()
             browser.close()
+
 
 
 def main():

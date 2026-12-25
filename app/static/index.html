@@ -4,87 +4,118 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101c2b">
-  <meta name="description" content="ProofPath turns learning diagnostics into evidence-backed personalised learning paths.">
-  <title>ProofPath | Evidence-backed learning</title>
+  <meta name="description" content="ProofPath turns learning evidence into an explainable, prerequisite-aware path forward.">
+  <title>ProofPath | Find the missing step</title>
   <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="/" aria-label="ProofPath home"><span class="brand-mark">P</span><span>proofpath</span></a>
-    <div class="topbar-right"><span class="status-dot"></span><span>Interactive prototype</span><span class="pill">Synthetic demo data</span></div>
+    <a class="brand" href="/" aria-label="ProofPath home"><span class="brand-mark">P</span><span>proofpath</span><span class="brand-tag">LEARNING, MADE TRACEABLE</span></a>
+    <nav class="top-nav" aria-label="Main navigation">
+      <a href="#learner-workspace">Learner view</a>
+      <a href="#teacher-view">Educator view</a>
+      <a href="#how-it-works">How it works</a>
+    </nav>
+    <div class="topbar-right"><span class="live-dot"></span><span>Interactive prototype</span><span class="pill">Synthetic data</span></div>
   </header>
+
   <main class="shell">
     <section class="hero">
-      <div>
-        <p class="eyebrow">EVIDENCE-BACKED ADAPTIVE LEARNING</p>
-        <h1>Understand the gap.<br><span>Prove the progress.</span></h1>
-        <p class="hero-copy">ProofPath connects diagnostic assessment, prerequisite reasoning and personalised practice, so educators can see why a learner needs the next step.</p>
+      <div class="hero-main">
+        <p class="eyebrow"><span class="eyebrow-line"></span> EVIDENCE-BACKED ADAPTIVE LEARNING</p>
+        <h1>Don't just explain<br>the wrong answer.<br><span>Find the missing step.</span></h1>
+        <p class="hero-copy">ProofPath connects assessment evidence, prerequisite reasoning and source-grounded support, so every recommended next step has a reason an educator can inspect.</p>
+        <div class="hero-actions">
+          <button id="run-story" class="button button-primary button-large" type="button"><span class="button-play">▶</span> Play Alex's story <span class="button-arrow">↗</span></button>
+          <a class="text-link" href="#learner-workspace">Explore the workspace <span>↓</span></a>
+        </div>
+        <p class="hero-note"><span class="note-mark">✦</span> 90-second guided demo · Fictional learner · Scripted responses</p>
       </div>
-      <div class="hero-aside">
-        <div class="hero-icon">↗</div>
-        <p class="small-label">CURRENT LEARNING GOAL</p>
-        <strong id="goal-title">Quadratic functions</strong>
-        <span class="muted">Algebra → Functions → Quadratics</span>
-      </div>
+      <aside class="hero-aside" aria-label="Synthetic learner profile">
+        <div class="hero-aside-top"><span class="case-label">DEMO CASE / 001</span><span class="case-status">READY TO EXPLORE</span></div>
+        <div class="student-avatar" aria-hidden="true">A<span class="avatar-spark">✦</span></div>
+        <p class="small-label">MEET THE LEARNER</p>
+        <h2>Alex</h2>
+        <p class="student-caption">A fictional secondary-school learner who loves patterns but finds algebraic steps hard to hold together.</p>
+        <div class="goal-card"><span class="goal-icon">◎</span><div><span class="small-label">LEARNING GOAL</span><strong id="goal-title">Quadratic functions</strong><span class="muted">From expressions to roots</span></div></div>
+        <div class="hero-aside-foot"><span>4 connected concepts</span><span>1 visible next step</span></div>
+      </aside>
     </section>
-
     <div id="notice" class="notice" role="status" aria-live="polite"></div>
 
-    <section class="summary-grid" aria-label="Learning summary">
-      <article class="metric-card"><span class="metric-label">ASSESSMENT SESSIONS</span><strong id="metric-sessions">0</strong><span class="metric-foot">Submitted sessions</span></article>
-      <article class="metric-card"><span class="metric-label">ANSWER OBSERVATIONS</span><strong id="metric-observations">0</strong><span class="metric-foot">Recorded responses</span></article>
-      <article class="metric-card"><span class="metric-label">OVERALL ACCURACY</span><strong id="metric-accuracy">—</strong><span class="metric-foot">Across submitted answers</span></article>
-      <article class="metric-card"><span class="metric-label">DEMONSTRATED</span><strong id="metric-demonstrated">0/4</strong><span class="metric-foot">Prototype evidence rule</span></article>
+    <section class="story-console" id="story-console" aria-labelledby="story-title">
+      <div class="story-console-head">
+        <div><p class="eyebrow">THE GUIDED WALKTHROUGH</p><h2 id="story-title">One learner. Four concepts. A clearer next step.</h2><p class="muted">Follow the evidence from first check to educator-reviewed learning path and a fresh follow-up assessment.</p></div>
+        <div class="story-run-state"><span class="story-state-dot"></span><span id="story-status" role="status" aria-live="polite">Ready when you are</span></div>
+      </div>
+      <ol class="journey-steps" aria-label="Guided journey stages">
+        <li class="journey-step" data-step="0"><span class="journey-step-number">01</span><span class="journey-step-icon">⌕</span><div><strong>Diagnose</strong><small>Collect evidence</small></div><span class="journey-check">○</span></li>
+        <li class="journey-step" data-step="1"><span class="journey-step-number">02</span><span class="journey-step-icon">⌘</span><div><strong>Explain</strong><small>Trace the gap</small></div><span class="journey-check">○</span></li>
+        <li class="journey-step" data-step="2"><span class="journey-step-number">03</span><span class="journey-step-icon">↗</span><div><strong>Plan</strong><small>Review the route</small></div><span class="journey-check">○</span></li>
+        <li class="journey-step" data-step="3"><span class="journey-step-number">04</span><span class="journey-step-icon">✓</span><div><strong>Re-check</strong><small>Compare new evidence</small></div><span class="journey-check">○</span></li>
+      </ol>
+      <div class="story-insight" id="story-insight"><span class="insight-mark">✦</span><div><span class="insight-label">THE STORY SO FAR</span><strong id="story-insight-title">Start with what the learner can show.</strong><p id="story-insight-copy">The guided run submits a fixed, clearly labelled synthetic answer pattern through the same assessment API used by the interactive workspace.</p></div><span class="synthetic-stamp">SYNTHETIC SCENARIO</span></div>
     </section>
 
-    <section class="panel learner-panel">
-      <div class="section-heading"><div><p class="eyebrow">LEARNER WORKSPACE</p><h2 id="learner-name">Alex (synthetic demo learner)</h2><p class="muted">A synthetic profile used to demonstrate the complete learning loop.</p></div><button id="reset-demo" class="button button-quiet" type="button">Reset demo learner</button></div>
+    <section class="summary-section" aria-label="Learning evidence summary">
+      <div class="summary-heading"><span class="eyebrow">LEARNING SNAPSHOT</span><span class="muted">Recomputed from submitted responses</span></div>
+      <div class="summary-grid">
+        <article class="metric-card"><span class="metric-icon icon-teal">◷</span><div><span class="metric-label">ASSESSMENT SESSIONS</span><strong id="metric-sessions">0</strong><span class="metric-foot">Submitted checks</span></div></article>
+        <article class="metric-card"><span class="metric-icon icon-blue">▤</span><div><span class="metric-label">ANSWER OBSERVATIONS</span><strong id="metric-observations">0</strong><span class="metric-foot">Recorded responses</span></div></article>
+        <article class="metric-card"><span class="metric-icon icon-amber">◉</span><div><span class="metric-label">OVERALL ACCURACY</span><strong id="metric-accuracy">—</strong><span class="metric-foot">Across submitted answers</span></div></article>
+        <article class="metric-card"><span class="metric-icon icon-green">✓</span><div><span class="metric-label">DEMONSTRATED</span><strong id="metric-demonstrated">0/4</strong><span class="metric-foot">Prototype evidence rule</span></div></article>
+      </div>
+    </section>
+
+    <section class="panel learner-panel" id="learner-workspace">
+      <div class="section-heading"><div><p class="eyebrow">01 / LEARNER WORKSPACE</p><h2 id="learner-name">Alex (synthetic demo learner)</h2><p class="muted">A fictional learner profile. Concept states reflect submitted responses, not a validated psychometric diagnosis.</p></div><button id="reset-demo" class="button button-quiet" type="button">↺ Reset learner</button></div>
+      <div class="graph-heading"><div><strong>Prerequisite map</strong><span class="muted">The concepts behind the goal</span></div><div class="graph-legend"><span><i class="legend-dot dot-support"></i>Needs support</span><span><i class="legend-dot dot-developing"></i>Developing</span><span><i class="legend-dot dot-demonstrated"></i>Demonstrated</span></div></div>
       <div id="graph" class="graph" aria-label="Prerequisite concept graph"></div>
-      <p class="graph-help">Each arrow shows a direct prerequisite edge. Statuses summarise submitted assessment evidence, not a validated psychometric diagnosis. Scroll horizontally on narrow screens.</p>
+      <div class="graph-foot"><span>Each arrow represents a direct prerequisite dependency.</span><span>Prototype evidence thresholds are illustrative.</span></div>
     </section>
 
-    <div class="content-grid">
+    <div class="content-grid" id="how-it-works">
       <section class="panel">
-        <div class="section-heading"><div><p class="eyebrow">01 / DIAGNOSE</p><h2>Check understanding</h2><p class="muted">Short questions map answers to specific curriculum concepts.</p></div></div>
-        <div class="action-row"><button id="start-diagnostic" class="button button-primary" type="button">Start diagnostic</button><button id="start-followup" class="button button-secondary" type="button">Start follow-up</button></div>
-        <div id="assessment-area" class="assessment-area"><div class="empty-state">Start a diagnostic to see where learning evidence already exists and where more evidence is needed.</div></div>
+        <div class="section-heading"><div><p class="eyebrow">02 / DIAGNOSE</p><h2>Check understanding</h2><p class="muted">Question responses map to specific curriculum concepts.</p></div><span class="section-index">A</span></div>
+        <div class="action-row"><button id="start-diagnostic" class="button button-primary" type="button">Start diagnostic <span>→</span></button><button id="start-followup" class="button button-secondary" type="button">Follow-up check</button></div>
+        <div id="assessment-area" class="assessment-area"><div class="empty-state">Start a diagnostic to see where evidence already exists and where another question is needed.</div></div>
         <div id="assessment-result" class="result-area"></div>
       </section>
 
       <section class="panel">
-        <div class="section-heading"><div><p class="eyebrow">02 / EXPLAIN</p><h2>Find the prerequisite gap</h2><p class="muted">Recommendations are ordered by the curriculum graph.</p></div></div>
+        <div class="section-heading"><div><p class="eyebrow">03 / EXPLAIN</p><h2>Find the prerequisite gap</h2><p class="muted">See the observed evidence and why a concept is a priority.</p></div><span class="section-index">B</span></div>
         <div id="gap-list" class="gap-list"><div class="empty-state">Complete an assessment to see evidence-backed learning priorities.</div></div>
       </section>
     </div>
 
     <section class="panel">
-      <div class="section-heading"><div><p class="eyebrow">03 / PLAN</p><h2>Your learning path</h2><p class="muted">Activities respect the prerequisite order and explain why they were selected.</p></div></div>
+      <div class="section-heading"><div><p class="eyebrow">04 / PLAN</p><h2>A path with reasons</h2><p class="muted">Activities follow prerequisite order. An educator can inspect and accept, edit or dismiss the recommendation.</p></div><span class="section-index">C</span></div>
       <div id="learning-path" class="path-list"><div class="empty-state">Your personalised sequence will appear here.</div></div>
     </section>
 
     <div class="content-grid">
       <section class="panel">
-        <div class="section-heading"><div><p class="eyebrow">04 / PRACTISE</p><h2>Curriculum-grounded tutor</h2><p class="muted">Offline demo mode retrieves from approved learning material and cites its source.</p></div></div>
+        <div class="section-heading"><div><p class="eyebrow">05 / PRACTISE</p><h2>Grounded tutor support</h2><p class="muted">The demo retrieves from approved learning material and returns a source reference.</p></div><span class="section-index">D</span></div>
         <form id="tutor-form" class="tutor-form">
           <label for="tutor-concept">Concept</label><select id="tutor-concept" required></select>
           <label for="tutor-mode">Help mode</label><select id="tutor-mode"><option value="explain">Explain the concept</option><option value="hint">Give me a hint</option><option value="example">Show a worked example</option></select>
-          <label for="tutor-question">What would you like help with?</label><textarea id="tutor-question" rows="3" maxlength="1000" placeholder="For example: How do I evaluate f(3) when f(x) = 2x + 1?" required></textarea>
-          <button class="button button-primary" type="submit">Ask tutor</button>
+          <label for="tutor-question">What would you like help with?</label><textarea id="tutor-question" rows="3" maxlength="1000" placeholder="For example: Why can't I combine 3x and 4?" required></textarea>
+          <button class="button button-primary" type="submit">Ask the tutor <span>→</span></button>
         </form>
         <div id="tutor-response" class="tutor-response" aria-live="polite"></div>
       </section>
-      <section class="panel">
-        <div class="section-heading"><div><p class="eyebrow">05 / REVIEW</p><h2>Teacher view</h2><p class="muted">Observed results and suggested interventions stay separate.</p></div></div>
-        <div id="interventions" class="interventions"><div class="empty-state">Teacher recommendations will appear as assessment evidence accumulates.</div></div>
+      <section class="panel" id="teacher-view">
+        <div class="section-heading"><div><p class="eyebrow">06 / EDUCATOR VIEW</p><h2>Keep a human in the loop</h2><p class="muted">Observed results and suggested interventions remain distinct.</p></div><span class="section-index">E</span></div>
+        <div id="interventions" class="interventions"><div class="empty-state">Educator recommendations appear as assessment evidence accumulates.</div></div>
       </section>
     </div>
 
     <section class="panel history-panel">
-      <div class="section-heading"><div><p class="eyebrow">AUDIT TRAIL</p><h2>Assessment history</h2><p class="muted">Each submitted answer is retained as an observation linked to its question and concept.</p></div></div>
+      <div class="section-heading"><div><p class="eyebrow">AUDIT TRAIL</p><h2>Assessment history</h2><p class="muted">Each submitted answer is retained as an observation linked to its question and concept.</p></div><span class="audit-tag">APPEND-ONLY RECORDS</span></div>
       <div id="history" class="history"><p class="muted">No assessment sessions yet.</p></div>
     </section>
 
-    <footer class="footer"><span>ProofPath · Agora EdTech Sprint (HCM)</span><span>Prototype evidence rules are illustrative, not validated mastery thresholds.</span></footer>
+    <footer class="footer"><a class="brand footer-brand" href="/"><span class="brand-mark">P</span><span>proofpath</span></a><span>Evidence before confidence. Educators stay accountable.</span><span>Prototype · Synthetic learner data · No efficacy claim</span></footer>
   </main>
   <script src="/static/app.js" defer></script>
 </body>
