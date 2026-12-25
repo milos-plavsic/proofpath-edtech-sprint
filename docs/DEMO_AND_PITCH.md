@@ -1,5 +1,14 @@
 # Demo and pitch plan
 
+## Primary guided demonstration: Alex
+
+The landing page includes **Play Alex's story**. This is the recommended judge-facing demonstration. It resets the synthetic demo learner, submits a fixed eight-question baseline diagnostic, calls the curriculum-grounded tutor, records an educator's acceptance of the recommended path, submits a distinct eight-question follow-up assessment, then refreshes the dashboard from stored API records.
+
+**Disclose the scenario:** Alex and every response are fictional and scripted. The run produces 2/8 on the baseline, 8/8 on the follow-up, 16 answer observations and 63% rounded aggregate observed accuracy. These figures demonstrate application behaviour only. The question sets are not a validated equivalent-form instrument, and the results are not evidence of learning gain, durable mastery or educational efficacy. The concept demonstration statuses use illustrative prototype thresholds.
+
+See [the full synthetic journey and reproduction notes](SYNTHETIC_STUDENT_JOURNEY.md) and [the three-minute narration](PITCH_NARRATIVE.md).
+
+
 ## Demo objective
 
 Show judges one complete, understandable learning journey in about three minutes. The application, not the slide deck, should carry the demonstration.

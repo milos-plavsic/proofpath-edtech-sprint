@@ -47,6 +47,10 @@ For Docker:
 - **Vanilla HTML/CSS/JavaScript** frontend with a graph, student workspace and teacher view.
 - **Playwright Chromium + Docker** end-to-end verification in GitHub Actions.
 
+## Guided demo
+
+Open the app and choose **Play Alex's story** for a repeatable walkthrough that runs through the real assessment, tutor and educator-review APIs. Alex and the response pattern are fictional and scripted. The dashboard values demonstrate application behaviour only; they are not evidence of student learning gains. See [the synthetic journey](docs/SYNTHETIC_STUDENT_JOURNEY.md), [the presenter script](docs/PITCH_NARRATIVE.md) and [the demo plan](docs/DEMO_AND_PITCH.md).
+
 ## Verification
 
 The published `main` commit above has a successful GitHub-hosted workflow on Ubuntu / Python 3.12:
