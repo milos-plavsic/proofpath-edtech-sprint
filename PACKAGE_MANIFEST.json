@@ -1,0 +1,23 @@
+{
+  "project": "ProofPath",
+  "proposed_repository": "milos-plavsic/proofpath-edtech-sprint",
+  "prepared_at_utc": "2026-12-25T15:00:00+00:00",
+  "status": "local strategy/research package; remote GitHub repository created; publishing files now",
+  "files": {
+    ".gitignore": "316dac0dc3d25efca301cfb3aace29ff1f5534a5ec5d5474fbecbcecdf7d213f",
+    "README.md": "2caf072ea0508feb33abaa8f241d71dd2b1644c70bbbdadfe5b67b55d9e7c16f",
+    "docs/ARCHITECTURE.md": "4b3ebbadebf590f32569e4cc57288b3a4f6d2796aeddcf2fadeaf3b94bc0a386",
+    "docs/BUSINESS_MODEL.md": "13f8977d766624fb6af820435247d1cb6ef43c3f873322864be1b1db618457bf",
+    "docs/DECISIONS.md": "5cec8c5cf7811620df52a36bdb89cd77a27c50d2e13a8768b81e183660d673ba",
+    "docs/DEMO_AND_PITCH.md": "125b2b628c20c97693f2af1a8999473c5014523baf637a782d291c5c0c788fe7",
+    "docs/EXECUTION_PLAN.md": "a955a7dadf5a2ef5d65a701836cd5793c0e39c96600568bfd68572e218154e8a",
+    "docs/HACKATHON_RULES.md": "5b605c7b5fbe331be2077c92470d4539a96449d0af4959af130e8680a94c418f",
+    "docs/MVP_SCOPE.md": "682fd65e8e4e13c57544da27d877a1b5c4f027a50e6413ed9ecf83f48f736f03",
+    "docs/OPEN_QUESTIONS.md": "b0392a77cf854de335d329027f75e453df3e3c8094b745a451834deff5012246",
+    "docs/PORTFOLIO_REUSE_MAP.md": "67c2547b80a248fb38f2cca9bf69ec6238aa6592c84cc7cba3fa24f0a0e30144",
+    "docs/PRODUCT_STRATEGY.md": "17c858e4929a1c61a816ed14cda27b8492570b153e13fdb130e4f3233715580d",
+    "docs/PUBLISH_TO_GITHUB.md": "ac423e7cb0f868f2c1e477197652e08f080a9c32a246f2e002c363e3c70e1d62",
+    "research/SOURCES.md": "1ec510ff55e116cfa12e97b8648ac87e4f04d585e6a2a08f67783fb537b815df"
+  },
+  "remote_repository": "https://github.com/milos-plavsic/proofpath-edtech-sprint"
+}
