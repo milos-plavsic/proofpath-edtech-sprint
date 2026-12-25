@@ -4,7 +4,7 @@
 
 **Status:** strategy/research package; implementation has not started in this repository.  
 **Hackathon:** [Agora EdTech Sprint (HCM)](https://agora-edtech-sprint-hcm.devpost.com/) · [Official rules](https://agora-edtech-sprint-hcm.devpost.com/rules)  
-**Proposed repository:** `milos-plavsic/proofpath-edtech-sprint`  
+**Repository:** [milos-plavsic/proofpath-edtech-sprint](https://github.com/milos-plavsic/proofpath-edtech-sprint)  
 **Research snapshot:** 25 December 2026 (official Devpost data retrieved 25 December 2026).
 
 ## The product thesis
