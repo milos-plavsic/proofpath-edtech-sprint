@@ -2,7 +2,7 @@
   "project": "ProofPath",
   "proposed_repository": "milos-plavsic/proofpath-edtech-sprint",
   "prepared_at_utc": "2026-12-25T15:00:00+00:00",
-  "status": "local strategy/research package; remote GitHub repository created; publishing files now",
+  "status": "initial strategy and research package published to the public GitHub repository; implementation has not started",
   "files": {
     ".gitignore": "316dac0dc3d25efca301cfb3aace29ff1f5534a5ec5d5474fbecbcecdf7d213f",
     "README.md": "2caf072ea0508feb33abaa8f241d71dd2b1644c70bbbdadfe5b67b55d9e7c16f",
@@ -19,5 +19,6 @@
     "docs/PUBLISH_TO_GITHUB.md": "ac423e7cb0f868f2c1e477197652e08f080a9c32a246f2e002c363e3c70e1d62",
     "research/SOURCES.md": "1ec510ff55e116cfa12e97b8648ac87e4f04d585e6a2a08f67783fb537b815df"
   },
-  "remote_repository": "https://github.com/milos-plavsic/proofpath-edtech-sprint"
+  "remote_repository": "https://github.com/milos-plavsic/proofpath-edtech-sprint",
+  "hashes_note": "SHA-256 entries cover the listed package files; PACKAGE_MANIFEST.json is excluded from its own hash map."
 }
